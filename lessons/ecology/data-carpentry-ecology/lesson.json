@@ -1,29 +1,29 @@
 {
   "schema": 1,
   "id": "data-carpentry-ecology",
-  "title": "Data Analysis and Visualization in R for Ecologists: Grouped Summaries",
-  "summary": "A source-faithful BioLang port of the species-by-sex mean-weight split-apply-combine workflow using the exact teaching dataset.",
+  "title": "Data Analysis and Visualization in R for Ecologists: Data Visualization",
+  "summary": "The complete ggplot2 visualization chapter translated to BioLang: 32 generated plotting stages, original Portal survey data, challenges, and preserved grouped summaries.",
   "entry": "lesson.bln",
   "runtime": "browser",
-  "estimatedMemoryMb": 48,
+  "estimatedMemoryMb": 512,
   "attribution": "ATTRIBUTION.md",
   "sourceMap": "SOURCE_MAP.md",
   "source": {
-    "title": "Data Analysis and Visualization in R for Ecologists - Working with Data",
-    "url": "https://datacarpentry.github.io/R-ecology-lesson/",
+    "title": "Data Analysis and Visualization in R for Ecologists - Data visualization with ggplot2",
+    "url": "https://datacarpentry.github.io/R-ecology-lesson/visualizing-ggplot.html",
     "repository": "https://github.com/datacarpentry/R-ecology-lesson",
     "revision": "df7932244795d6341d7a305bfa6d53f7c721181e",
     "copyright": "The Carpentries contributors",
     "licence": "CC BY 4.0; code MIT",
     "licenceUrl": "https://github.com/datacarpentry/R-ecology-lesson/blob/main/LICENSE.md",
-    "note": "The grouped-summary code and explanation are translated to BioLang; the exact source CSV and R result order are preserved."
+    "note": "All 32 displayed visualization stages are generated from the original observations in BioLang; the existing Working with Data grouped-summary port remains an appendix. See SOURCE_MAP.md for jitter, density, and export-format differences."
   },
   "series": {
     "id": "data-analysis-visualization-r-ecologists",
     "title": "Data Analysis and Visualization in R for Ecologists",
     "url": "https://datacarpentry.github.io/R-ecology-lesson/",
-    "order": 4,
-    "chapter": "Working with Data - group_by, summarize, and arrange"
+    "order": 2,
+    "chapter": "Data visualization with ggplot2; grouped summaries appendix"
   },
   "datasets": [
     {
@@ -41,12 +41,75 @@
   ],
   "validation": "validation.json",
   "discoverability": {
-    "problems": ["summarize ecological observations by species and sex", "remove missing weights before aggregation", "rank ecological groups by mean weight"],
-    "methods": ["split-apply-combine", "grouped mean", "missing-value filtering"],
-    "plots": [],
-    "terms": ["ecological survey", "species", "sex", "mean weight", "grouped summary", "Portal Project"],
-    "aliases": ["Data Carpentry ecology", "R ecology lesson", "species weight summary"],
-    "functions": ["read_csv", "drop_null", "mutate", "group_by", "summarize", "arrange"]
+    "problems": [
+      "visualize ecological survey measurements",
+      "compare rodent size across plot treatments",
+      "expose overlapping observations",
+      "separate ecological plots by sex",
+      "summarize ecological observations by species and sex",
+      "remove missing weights before aggregation",
+      "rank ecological groups by mean weight"
+    ],
+    "methods": [
+      "aesthetic mapping",
+      "logarithmic scales",
+      "layered graphics",
+      "Gaussian kernel density",
+      "faceting",
+      "split-apply-combine",
+      "grouped mean",
+      "missing-value filtering"
+    ],
+    "plots": [
+      "scatterplot",
+      "log-scale scatterplot",
+      "boxplot",
+      "jitter plot",
+      "violin plot",
+      "faceted boxplot"
+    ],
+    "terms": [
+      "ecological survey",
+      "species",
+      "sex",
+      "mean weight",
+      "hindfoot length",
+      "plot type",
+      "grouped summary",
+      "Portal Project",
+      "ggplot2",
+      "viridis",
+      "data visualization"
+    ],
+    "aliases": [
+      "Data Carpentry ecology",
+      "R ecology lesson",
+      "species weight summary",
+      "Data Carpentry ggplot2",
+      "Portal ecology visualization"
+    ],
+    "functions": [
+      "ecology_plot",
+      "read_csv",
+      "drop_null",
+      "boxplot_data",
+      "violin_data",
+      "merge",
+      "mutate",
+      "group_by",
+      "summarize",
+      "arrange"
+    ]
   },
-  "tags": ["ecology", "data wrangling", "grouped summaries", "CC BY"]
+  "tags": [
+    "ecology",
+    "data visualization",
+    "scatterplots",
+    "boxplots",
+    "violin plots",
+    "faceting",
+    "data wrangling",
+    "grouped summaries",
+    "CC BY"
+  ]
 }

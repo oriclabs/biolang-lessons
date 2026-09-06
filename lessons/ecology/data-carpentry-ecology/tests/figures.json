@@ -1,0 +1,130 @@
+[
+  {
+    "id": "bare-plot",
+    "title": "1. A plot needs more than a dataset"
+  },
+  {
+    "id": "plot-with-axes",
+    "title": "2. Map weight and hindfoot length"
+  },
+  {
+    "id": "scatter-plot",
+    "title": "3. Add the point layer"
+  },
+  {
+    "id": "change-alpha",
+    "title": "4. Reveal overlap with transparency"
+  },
+  {
+    "id": "change-color",
+    "title": "5. Set a constant colour"
+  },
+  {
+    "id": "color-plot-type",
+    "title": "6. Adding another variable"
+  },
+  {
+    "id": "modify-points-challenge-answer",
+    "title": "7. Challenge 1: map shape to sex"
+  },
+  {
+    "id": "modify-color-challenge-answer",
+    "title": "8. Challenge 1 continued: map colour to year"
+  },
+  {
+    "id": "scale-viridis",
+    "title": "9. Change the discrete palette"
+  },
+  {
+    "id": "scale-log",
+    "title": "10. Change the weight scale"
+  },
+  {
+    "id": "blank-boxplot",
+    "title": "11. Map a categorical x axis"
+  },
+  {
+    "id": "boxplot",
+    "title": "12. Add boxplots"
+  },
+  {
+    "id": "boxplot-color",
+    "title": "13. Colour the outlines"
+  },
+  {
+    "id": "boxplot-fill",
+    "title": "14. Colour the interiors"
+  },
+  {
+    "id": "boxplot-label-wrap",
+    "title": "15. Wrap the category labels"
+  },
+  {
+    "id": "boxplot-points",
+    "title": "16. Add the raw observations"
+  },
+  {
+    "id": "boxplot-jitter",
+    "title": "17. Spread overlapping observations"
+  },
+  {
+    "id": "boxplot-outliers",
+    "title": "18. Avoid drawing outliers twice"
+  },
+  {
+    "id": "global-color",
+    "title": "19. Map colour across layers"
+  },
+  {
+    "id": "geom-color",
+    "title": "20. Map colour only to the points"
+  },
+  {
+    "id": "reverse-layers",
+    "title": "21. Reverse the layer order"
+  },
+  {
+    "id": "fill-na",
+    "title": "22. Remove the box fill"
+  },
+  {
+    "id": "violin-challenge-answer",
+    "title": "23. Challenge 2: change the geometry"
+  },
+  {
+    "id": "violin-challenge-answer-2",
+    "title": "24. Challenge 2 continued: colour and layer order"
+  },
+  {
+    "id": "myplot",
+    "title": "25. Save a reusable plot definition"
+  },
+  {
+    "id": "theme-bw",
+    "title": "26. Apply a black-and-white theme"
+  },
+  {
+    "id": "text-size",
+    "title": "27. Enlarge the axis titles"
+  },
+  {
+    "id": "element-blank",
+    "title": "28. Remove the vertical grid lines"
+  },
+  {
+    "id": "legend-remove",
+    "title": "29. Remove the redundant legend"
+  },
+  {
+    "id": "labels",
+    "title": "30. Use reader-facing labels"
+  },
+  {
+    "id": "customizing-challenge-answer",
+    "title": "31. Challenge 3: title and subtitle"
+  },
+  {
+    "id": "facet-wrap",
+    "title": "32. Separate the sexes into panels"
+  }
+]
