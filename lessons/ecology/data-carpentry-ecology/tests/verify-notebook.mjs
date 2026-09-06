@@ -22,6 +22,7 @@ const figures=JSON.parse(readFileSync(join(import.meta.dirname,'figures.json'),'
 assert.deepEqual([...notebook.matchAll(/<!-- source-figure: ([\w-]+) -->/g)].map(m=>m[1]),figures.map(f=>f.id));
 assert.equal(figures.length,32);
 assert.doesNotMatch(notebook,/!\[[^\]]*\]\(|<image\b|data:image\//i,'no copied or embedded source images');
+assert.doesNotMatch(notebook,/ecology_plot|fn dc_|<svg\b/,'plotting belongs to the shared library');
 const cells=[...notebook.matchAll(/```biolang\r?\n([\s\S]*?)```/g)].map(m=>m[1]);
 assert.equal(cells.length,40,'preserve all 32 figures and the four original appendix cells');
 function evaluate(code){
@@ -41,7 +42,7 @@ for(let i=0;i<cells.length;i++){
   for(const plot of plots){
     assert.equal(plot.format,'svg');
     assert.match(plot.data,/<svg\b/);
-    assert.match(plot.data,/viewBox='0 0 700 700'/,'square source aspect ratio');
+    assert.match(plot.data,/viewBox=['"]0 0 700 700['"]/,'square source aspect ratio');
     assert.doesNotMatch(plot.data,/NaN|Infinity|<image\b|<script\b/);
     const figure=figures[rendered.length];
     assert.ok(figure,'unexpected extra plot');
@@ -100,14 +101,15 @@ function readCsv(file){
   const [header,...rows]=readFileSync(join(import.meta.dirname,file),'utf8').trim().split(/\r?\n/).map(line=>line.split(',').map(s=>s.replace(/^"|"$/g,'')));
   return rows.map(row=>Object.fromEntries(header.map((key,i)=>[key,row[i]])));
 }
+const pooled=json('layered_plot(complete_old, merge(group_options, {layers:[box_layer], format:"data"})).panels');
+const faceted=json('layered_plot(complete_old, merge(finalplot_options, {layers:[box_layer], format:"data"})).panels');
 for(const ref of readCsv('reference-boxplots.csv')){
-  const panel=JSON.stringify(ref.panel),group=JSON.stringify(ref.group);
-  const values=`foot_rows |> filter(|r| r.plot_type == ${group} && (${panel} == "all" || (if r.sex == nil { "NA" } else { r.sex }) == ${panel})) |> col("hindfoot_length")`;
-  const b=json(`boxplot_data(${values}).groups[0]`);
+  const panel=[...pooled,...faceted].find(p=>p.name===(ref.panel==='NA'?'':ref.panel));
+  const b=panel.layers[0].groups.find(g=>g.name===ref.group);
   for(const [key,actual] of [['q1',b.q1],['median',b.median],['q3',b.q3],['low',b.whisker_low],['high',b.whisker_high]]) assert.equal(actual,Number(ref[key]),`${ref.panel}/${ref.group}/${key}`);
-  assert.equal(json(`len(${values})`),Number(ref.n));
+  assert.equal(b.n,Number(ref.n));
 }
-const density=json('dc_violins |> map(|v| {bandwidth:v.bandwidth,x:v.data |> col("x"),density:v.data |> col("density")})');
+const density=json('violin_geometry |> map(|v| {bandwidth:v.bandwidth,x:v.data |> col("x"),density:v.data |> col("density")})');
 const groups=json('plot_types');
 let maxDensityError=0;
 for(const ref of readCsv('reference-violin.csv')){

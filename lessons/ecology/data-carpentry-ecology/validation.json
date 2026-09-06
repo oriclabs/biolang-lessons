@@ -98,7 +98,7 @@
     },
     {
       "name": "Gaussian density maximum absolute error versus R",
-      "biolang": 0.00034546437876281644,
+      "biolang": 0.000345464378769339,
       "tolerance": 0.0005,
       "status": "within tolerance; direct Gaussian sum versus R binned FFT"
     }
@@ -112,7 +112,9 @@
       "log-scale scatterplot",
       "sex-shape legend",
       "faceted boxes including blank-sex panel",
-      "layered violin plot"
+      "layered violin plot",
+      "wrapped boxplot labels",
+      "bold title and subtitle"
     ],
     "pixelIdentical": false,
     "differences": [
@@ -120,15 +122,17 @@
       "Direct Gaussian KDE differs slightly from R's FFT approximation.",
       "Font metrics, antialiasing, and jitter-dependent axis expansion can differ.",
       "Studio exports SVG/PNG, not the non-executed 8-by-6-inch JPEG example."
-    ]
+    ],
+    "renderer": "shared layered_plot builtin; no local SVG helper"
   },
   "execution": {
     "notebookCells": 40,
-    "native": "passed, CPU f64",
-    "browser": "passed, all 40 cells and 32 SVG results",
-    "wasmSha256": "cec9f79f989236cb373a45169f189de4c86e32a882b9db427d2792e2276bc50d",
+    "native": "passed, all 40 cells and two native validation tests, CPU f64",
+    "browser": "passed, all 40 cells and 32 SVG results using shared layered_plot",
+    "wasmSha256": "036705ad3523013f9b9ec7c2dd98a1a5b663b535b2133be496a7db4ec91d0018",
     "tests": "tests/verify-notebook.mjs",
     "referenceGenerator": "tests/reference.R",
-    "note": "Numerical CSV test oracles are never used as plot inputs."
+    "note": "Numerical CSV test oracles are never used as plot inputs. Boxplot and violin checks inspect the same layered_plot geometry used by the renderer. Scatter coordinates are checked independently against the original CSV.",
+    "wasmMemoryMiB": 227.5625
   }
 }

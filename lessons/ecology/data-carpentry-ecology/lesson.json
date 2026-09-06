@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "data-carpentry-ecology",
   "title": "Data Analysis and Visualization in R for Ecologists: Data Visualization",
-  "summary": "The complete ggplot2 visualization chapter translated to BioLang: 32 generated plotting stages, original Portal survey data, challenges, and preserved grouped summaries.",
+  "summary": "The complete ggplot2 visualization chapter translated to BioLang: 32 shared-library layered_plot stages, original Portal survey data, challenges, and preserved grouped summaries.",
   "entry": "lesson.bln",
   "runtime": "browser",
   "estimatedMemoryMb": 512,
@@ -89,11 +89,10 @@
       "Portal ecology visualization"
     ],
     "functions": [
-      "ecology_plot",
+      "layered_plot",
       "read_csv",
       "drop_null",
       "boxplot_data",
-      "violin_data",
       "merge",
       "mutate",
       "group_by",
