@@ -11,8 +11,8 @@ const runtime=resolve(process.argv[2] || resolve(import.meta.dirname,'../../../.
 const output=process.argv[3] && resolve(process.argv[3]);
 if(output) mkdirSync(output,{recursive:true});
 const csv=readFileSync(join(lesson,'surveys_complete_77_89.csv'));
-assert.equal(createHash('sha256').update(csv).digest('hex'),'59cbe95a78255e1281660b329be308559f17b55617d51add2a535222778fcd12');
-assert.equal(csv.length,1223055);
+assert.equal(createHash('sha256').update(csv).digest('hex'),'5f55b7670b9ee155021fa4e31bf92976fe66ffec9ef83b7b50a6c921d50e766a');
+assert.equal(csv.length,1206176);
 globalThis.window={__blFetch:{sync:requested=>basename(requested)==='surveys_complete_77_89.csv' ? csv.toString('utf8') : 'ERROR:Unexpected input '+requested}};
 const wasm=await import(pathToFileURL(join(runtime,'bl_wasm.js')));
 const core=wasm.initSync({module:readFileSync(join(runtime,'bl_wasm_bg.wasm'))});

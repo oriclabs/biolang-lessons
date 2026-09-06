@@ -1,1 +1,3 @@
 lessons/transcriptomics/bdsr-rnaseq/*.csv text eol=lf
+lessons/ecology/data-carpentry-ecology/surveys_complete_77_89.csv text eol=lf
+lessons/ecology/data-carpentry-daily-counts/surveys_complete_77_89.csv text eol=lf

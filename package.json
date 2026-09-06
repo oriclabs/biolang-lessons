@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node scripts/check-lessons.mjs"
+    "test": "node scripts/check-lessons.mjs && node scripts/check-portal-datasets.mjs",
+    "test:portal-data:remote": "node scripts/check-portal-datasets.mjs --remote"
   }
 }

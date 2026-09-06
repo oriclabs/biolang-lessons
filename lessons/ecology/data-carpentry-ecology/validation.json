@@ -4,7 +4,9 @@
   "checked": "2026-09-06",
   "referenceRuntime": "R 4.6.1 base stats; BioLang native CPU and Studio WebAssembly",
   "status": "verified-numerical-and-coverage",
-  "datasetSha256": "59cbe95a78255e1281660b329be308559f17b55617d51add2a535222778fcd12",
+  "datasetSha256": "5f55b7670b9ee155021fa4e31bf92976fe66ffec9ef83b7b50a6c921d50e766a",
+  "datasetBytes": 1206176,
+  "datasetByteValidation": "Checked against the pinned HTTPS response on 2026-09-06. Source uses LF; the previous Windows CRLF checkout added 16,879 bytes without changing any observation. scripts/check-portal-datasets.mjs checks local bytes and optionally the remote response.",
   "metrics": [
     {
       "name": "input rows",
