@@ -34,7 +34,7 @@ Independent lessons from one external book use optional `series` metadata.
 Studio groups them under one book heading and orders them by chapter, while
 each lesson can still be installed, updated, shared, or removed on its own.
 
-The [BioLang registry](https://registry.lang.bio/) is the discovery layer. It
+The [BioLang registry](https://registry.biolang.dev/) is the discovery layer. It
 points to versioned lesson manifests in this repository; Studio remains a
 generic editor and does not bundle these lessons.
 
